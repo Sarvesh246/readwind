@@ -180,6 +180,7 @@ export function Library({
     return () => { stale = true; clearTimeout(timer); };
   }, [deferredSearch, l.db, l.books]);
   const inText = textHits && textHits.owner === l.db.name && textHits.query === deferredSearch && deferredSearch === search.trim() ? textHits.hits : null;
+  const activeCollection = view === "collections" ? collection : "All books";
   const progressByBook=useMemo(()=>new Map(l.progress.map(p=>[p.bookId,p])),[l.progress]);
   const summaries=useMemo(()=>{
     const noteText=new Map<string,string>();
@@ -196,10 +197,10 @@ export function Library({
           const status=b.readingStatus || (percent>=.99?'finished':percent>0?'reading':'to-read');
           return (
             matches &&
-            (collection === "All books" || b.tags?.includes(collection) ||
-              (collection === "Reading" && status === "reading") ||
-              (collection === "To read" && status === "to-read") ||
-              (collection === "Finished" && status === "finished"))
+            (activeCollection === "All books" || b.tags?.includes(activeCollection) ||
+              (activeCollection === "Reading" && status === "reading") ||
+              (activeCollection === "To read" && status === "to-read") ||
+              (activeCollection === "Finished" && status === "finished"))
           );
         })
         .sort((a, b) =>
@@ -216,7 +217,7 @@ export function Library({
                   progressByBook.get(a.id)?.updatedAt || 0,
                 ),
         ),
-    [l.books, summaries, progressByBook, sort, search, collection, inText],
+    [l.books, summaries, progressByBook, sort, search, activeCollection, inText],
   );
   const current = [...l.books].sort(
       (a, b) =>

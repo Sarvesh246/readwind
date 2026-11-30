@@ -35,6 +35,18 @@ for(const [name,viewport]of [['wide',{width:2532,height:1200}],['desktop',{width
   await menu.waitFor({state:'hidden'});
   await expect(trigger).toBeFocused();
   await page.screenshot({path:path.join(out,`library-${name}-${theme}.png`),fullPage:true});
+  await page.getByRole('button',{name:'Collections',exact:true}).click();
+  await page.getByRole('heading',{name:'Collections',exact:true}).waitFor();
+  const clippedFilters = await page.locator('.collection-tabs button').evaluateAll(buttons => buttons.filter(button => {
+    const {left, right} = button.getBoundingClientRect();
+    return left < 0 || right > innerWidth + 1;
+  }).map(button => button.textContent));
+  assert.deepEqual(clippedFilters, [], name + ' ' + theme + ' collection filters fit the viewport');
+  await page.getByRole('button',{name:'Finished',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Finished',exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button',{name:'Library',exact:true}).click();
+  await page.getByRole('heading',{name:'Your shelf',exact:true}).waitFor();
+  await expect(trigger).toBeVisible();
  }
  await page.getByRole('button',{name:'Notebook',exact:true}).click();await page.getByRole('heading',{name:'Keep what stays with you.'}).waitFor();await page.screenshot({path:path.join(out,`empty-notebook-${name}.png`),fullPage:true});console.log('PASS: library and notebook',name);await page.close();
 }

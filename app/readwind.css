@@ -10,7 +10,8 @@
 .catalog-cover{flex:0 0 56px;min-width:0;height:84px;padding:0;border:0;border-radius:2px 5px 5px 2px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 9%,var(--surface)),var(--surface));box-shadow:inset 3px 0 0 rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.18)}
 .catalog-cover img{display:block;width:56px;height:84px;object-fit:contain}
 .catalog-copy{flex:1;min-width:0}
-.catalog-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;font:500 17px/1.4 Literata,Georgia,serif;color:var(--ink);padding:0;overflow-wrap:anywhere}
+.catalog-title{display:block;max-width:100%;text-align:left;font:500 17px/1.4 Literata,Georgia,serif;color:var(--ink);padding:0}
+.catalog-title > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .catalog-copy p{font-size:13px;line-height:1.5;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}
 .catalog-copy small{display:block;font-size:11px;color:var(--muted);margin-top:6px}
 .catalog-action{flex:0 0 auto;max-width:120px}
@@ -73,6 +74,7 @@
   --ui-ink: var(--ink);
   --ink-2: #3f3a33;
   --muted: #6b6358;
+  --ui-muted: var(--muted);
   --muted-2: #6b6358;
   --accent: #76501f;
   --accent-hover: #624117;
@@ -253,6 +255,7 @@ textarea {
   resize: vertical;
   line-height: 1.6;
 }
+input::placeholder, textarea::placeholder { color: var(--ui-muted); opacity: 1; }
 label {
   display: flex;
   flex-direction: column;
@@ -1090,8 +1093,9 @@ legend {
   padding: 0;
   background: var(--modal-bg);
   color: var(--ui-ink);
-  /* A paper theme inside the reader can redefine --ink; dialogs stay app-coloured. */
+  /* Dialogs use the app colors even when the reader uses a fixed paper preset. */
   --ink: var(--ui-ink);
+  --muted: var(--ui-muted);
   width: min(520px, calc(100vw - 32px));
   max-height: calc(100dvh - 40px);
   box-shadow: var(--modal-shadow);
@@ -2128,19 +2132,24 @@ legend {
 }
 @media (max-width: 639px){
 .collection-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 0 -20px;
-    padding: 0 20px 2px;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
   }
 .collection-tabs .button {
-    flex: none;
-    white-space: nowrap;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 .shelf-actions .button {
     min-height: 40px;
   }
+}
+@media (max-width: 359px) {
+  .collection-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* ───────── Flame (streak mark) ───────── */
 :root { --flame-off: #a89c82; --flame-glow: rgba(240, 112, 31, 0.32); --ember: color-mix(in srgb, #f0701f 14%, transparent); }
@@ -2283,6 +2292,8 @@ legend {
 @media(max-width:640px){
 .readwind-modal.catalog-details{margin:auto 0 0;width:100%;max-width:none;max-height:90dvh;border-radius:16px 16px 0 0}
 .catalog-details .modal-content{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.catalog-details .modal-header{align-items:flex-start}
+.catalog-details .modal-header h2{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}
 }
 .catalog-copy p,.catalog-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Fullscreen paper uses the safe viewport; controls float over it without repagination. */
@@ -2765,7 +2776,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
     font-size: 13px;
   }
   .library-main { padding-inline: 16px; }
-  .collection-tabs { margin-inline: -16px; padding-inline: 16px; }
   .continue-card { padding: 20px; gap: 16px; }
   .continue-copy h1 { font-size: clamp(26px, 7vw, 32px); line-height: 1.2; }
   .empty-library { padding: 36px 18px; }

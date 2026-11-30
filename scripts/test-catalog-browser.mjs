@@ -170,6 +170,16 @@ for (const engine of [chromium, webkit]) {
         const image = document.querySelector(".catalog-cover img");
         return image?.complete && image.naturalWidth > 0;
       });
+      const longTitle = page.getByRole("button", {
+        name: entries[0].title,
+        exact: true,
+      });
+      assert.ok(
+        await longTitle.evaluate((title) =>
+          title.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(title).lineHeight) + 1,
+        ),
+        `${engine.name()} ${label}: catalog titles fit on two lines`,
+      );
       for (const theme of ["light", "dark"]) {
         await page.evaluate((theme) => {
           document.documentElement.dataset.theme = theme;
@@ -192,10 +202,8 @@ for (const engine of [chromium, webkit]) {
           fullPage: true,
         });
       }
-      await page
-        .getByRole("button", { name: `Details for ${entries[0].title}` })
-        .click();
-      await page.getByRole("dialog").waitFor();
+      await longTitle.click();
+      await page.getByRole("dialog", { name: entries[0].title }).waitFor();
       await page.keyboard.press("Escape");
       const input = page.getByRole("searchbox");
       await input.fill("fixture book 1");

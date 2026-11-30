@@ -387,7 +387,7 @@ export function Discover({
                     className="catalog-title"
                     onClick={() => setDetails(entry)}
                   >
-                    {entry.title}
+                    <span>{entry.title}</span>
                   </button>
                   <p>{entry.author}</p>
                   {!query.trim() &&
