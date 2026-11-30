@@ -104,7 +104,7 @@ export type Settings = {
   reviewCal?:{n:number;hit:number;pred:number};
   readingPace?: import('./reading-pace').ReadingPace;
   readingLog?: import('./reading-log').ReadingLog;
-  paper: "Paper" | "Sepia" | "Dusk" | "Night";
+  paper: "Auto" | "Paper" | "Sepia" | "Dusk" | "Night";
   font: "Literata" | "Source Serif" | "Atkinson";
   size: number;
   spacing: "Snug" | "Normal" | "Airy";
@@ -130,7 +130,7 @@ export type ListenSettings = {
 };
 export const listenDefaults: ListenSettings = { rate: 1, voiceByLang: {}, highlight: "sentence", readCaptions: false };
 export const defaults: Settings = {
-  paper: "Paper",
+  paper: "Auto",
   font: "Literata",
   size: 18,
   spacing: "Normal",
@@ -159,6 +159,19 @@ export const families = {
 };
 export const leading = { Snug: 1.45, Normal: 1.66, Airy: 1.9 };
 export const themes = {
+  Auto: {
+    desk: "var(--bg-desk)",
+    page: "var(--paper-base)",
+    ink: "var(--ink)",
+    muted: "var(--muted)",
+    edge: "var(--line)",
+    chip: "var(--accent-soft)",
+    on: "var(--surface)",
+    inside: "var(--paper-inside)",
+    accent: "var(--accent)",
+    hlYellow: "var(--mark-bg)",
+    hlBlue: "var(--paper-alt-mark)",
+  },
   Paper: {
     desk: "#D8D0C0",
     page: "#F6F0E3",
@@ -168,9 +181,8 @@ export const themes = {
     chip: "#E6DECF",
     on: "#F6F0E3",
     inside: "#E9E0CB",
-    accent: "#2E4A6E",
-    shade: "40,28,14",
-    hlYellow: "#F3DE8A",
+    accent: "#76501F",
+    hlYellow: "#EBD8AE",
     hlBlue: "#CFE0EE",
   },
   Sepia: {
@@ -183,36 +195,33 @@ export const themes = {
     on: "#EEDFC2",
     inside: "#E2CFA9",
     accent: "#4A3A26",
-    shade: "60,42,22",
     hlYellow: "#E8CB72",
     hlBlue: "#C9D5D6",
   },
   Dusk: {
-    desk: "#1A1511",
-    page: "#251F18",
-    ink: "#EBE2CF",
-    muted: "#BDB29E",
-    edge: "#40372C",
-    chip: "#382F25",
-    on: "#4A3F32",
-    inside: "#1E1813",
-    accent: "#B4C9E3",
-    shade: "0,0,0",
-    hlYellow: "rgba(232,198,108,.30)",
-    hlBlue: "rgba(150,182,220,.28)",
+    desk: "#1A1A1A",
+    page: "#212121",
+    ink: "#D8D3C9",
+    muted: "#A8A49C",
+    edge: "#3D3D3D",
+    chip: "#3B3326",
+    on: "#282828",
+    inside: "#1D1D1D",
+    accent: "#CBAB72",
+    hlYellow: "#4B3F29",
+    hlBlue: "#3A4A56",
   },
   Night: {
-    desk: "#0B0A09",
-    page: "#161412",
-    ink: "#ABA293",
-    muted: "#8C8476",
-    edge: "#26221F",
-    chip: "#1A1816",
-    on: "#2A2622",
-    inside: "#100F0D",
-    accent: "#8FA9C9",
-    shade: "0,0,0",
-    hlYellow: "rgba(230,200,100,.22)",
-    hlBlue: "rgba(140,175,215,.20)",
+    desk: "#0D0D0D",
+    page: "#161616",
+    ink: "#BDB8AD",
+    muted: "#A39E94",
+    edge: "#303030",
+    chip: "#302A20",
+    on: "#262626",
+    inside: "#111111",
+    accent: "#BFA16C",
+    hlYellow: "#3C3324",
+    hlBlue: "#293742",
   },
 };

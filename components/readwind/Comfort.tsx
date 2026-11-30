@@ -46,7 +46,7 @@ export function Comfort({
             {Object.entries(themes).map(([name, t]) => (
               <button
                 key={name}
-                aria-label={name}
+                aria-label={name === "Auto" ? "Match app appearance" : name}
                 aria-pressed={s.paper === name}
                 onClick={() => set("paper", name as Settings["paper"])}
               >

@@ -37,9 +37,9 @@ export function Modal({
     >
       <motion.div
         className="modal-content"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.98, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.99, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 340, damping: 26 }}
+        transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
       >
         <header className="modal-header">
           <h2>{title}</h2>

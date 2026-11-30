@@ -25,10 +25,10 @@
 .heat i { width: 100%; aspect-ratio: 1; }
 .heat-legend i { width: 12px; height: 12px; border-radius: 4px; }
 .heat i[data-future] { opacity: 0.3; }
-.heat i[data-level="1"], .heat-legend i[data-level="1"] { background: color-mix(in srgb, #f0701f 30%, transparent); }
-.heat i[data-level="2"], .heat-legend i[data-level="2"] { background: color-mix(in srgb, #f0701f 52%, transparent); }
-.heat i[data-level="3"], .heat-legend i[data-level="3"] { background: color-mix(in srgb, #f0701f 76%, transparent); }
-.heat i[data-level="4"], .heat-legend i[data-level="4"] { background: linear-gradient(160deg, #f8a840, #e2582a); }
+.heat i[data-level="1"], .heat-legend i[data-level="1"] { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.heat i[data-level="2"], .heat-legend i[data-level="2"] { background: color-mix(in srgb, var(--accent) 52%, transparent); }
+.heat i[data-level="3"], .heat-legend i[data-level="3"] { background: color-mix(in srgb, var(--accent) 76%, transparent); }
+.heat i[data-level="4"], .heat-legend i[data-level="4"] { background: var(--accent); }
 .stats-foot { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 @media (min-width: 900px){
 .heat { --cell: 22px; }

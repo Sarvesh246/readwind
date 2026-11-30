@@ -895,12 +895,14 @@ export function Reader({
   ].join(",");
   const foldW = Math.round(Math.max(40, Math.min(84, g.pw * 0.12))),
     [k, hi] = {
+      Auto: ["var(--paper-fold)", "var(--paper-glint)"],
       Paper: [0.55, 0.2],
       Sepia: [0.58, 0.16],
       Dusk: [0.85, 0.04],
       Night: [0.95, 0.025],
     }[s.paper];
-  const foldBg = `linear-gradient(to right,transparent 0%,rgba(0,0,0,${0.035 * k}) 22%,rgba(0,0,0,${0.1 * k}) 38%,rgba(0,0,0,${0.22 * k}) 46%,rgba(0,0,0,${0.34 * k}) 49.2%,rgba(0,0,0,${0.34 * k}) 50.8%,rgba(0,0,0,${0.2 * k}) 54%,rgba(0,0,0,${0.08 * k}) 63%,rgba(0,0,0,${0.025 * k}) 80%,transparent 100%)`;
+  const foldShade = (opacity: number) => `rgb(0 0 0 / calc(${opacity} * ${k}))`;
+  const foldBg = `linear-gradient(to right, transparent, ${foldShade(.035)} 22%, ${foldShade(.1)} 38%, ${foldShade(.22)} 46%, ${foldShade(.34)} 49.2%, ${foldShade(.34)} 50.8%, ${foldShade(.2)} 54%, ${foldShade(.08)} 63%, ${foldShade(.025)} 80%, transparent)`;
   const renderPage = (
     page: ScreenPage | null,
     side: "left" | "right" | "single",
@@ -931,7 +933,7 @@ export function Reader({
       onPointerMove={e => { if (immersive && e.pointerType === "mouse" && !turnRef.current && (e.movementX || e.movementY)) wakeNav(); }}
       style={
         {
-          background: `color-mix(in srgb, ${t.page} 38%, ${t.desk})`,
+          backgroundColor: s.paper === "Auto" ? t.desk : `color-mix(in srgb, ${t.page} 38%, ${t.desk})`,
           color: t.muted,
           "--reader-page": t.page,
           "--reader-ink": t.ink,
@@ -1084,7 +1086,7 @@ export function Reader({
                     style={{
                       left: g.pw - foldW * 0.18,
                       width: foldW * 0.36,
-                      background: `linear-gradient(to right,transparent,rgba(255,255,255,${hi}) 14%,transparent 30%,transparent 70%,rgba(255,255,255,${hi * 0.8}) 86%,transparent)`,
+                      background: `linear-gradient(to right, transparent, rgb(255 255 255 / ${hi}) 14%, transparent 30%, transparent 70%, rgb(255 255 255 / calc(${hi} * .8)) 86%, transparent)`,
                     }}
                   />
                   <div
@@ -1161,7 +1163,7 @@ export function Reader({
               <div className="footer-content">
                 <div className="reader-progress" role="progressbar" aria-label="Reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(info.pct*100)}>
                   <div
-                    style={{ width: `${info.pct * 100}%`, background: t.ink }}
+                    style={{ width: `${info.pct * 100}%`, background: t.accent }}
                   />
                 </div>
                 <div className="footer-labels">

@@ -1,8 +1,8 @@
 "use client";
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useSyncExternalStore } from "react";
 import { DropdownMenu } from "radix-ui";
 import { ActionMenu } from "./ActionMenu";
-import { themes, type Book, type Settings } from "@/lib/readwind/types";
+import type { Book, Settings } from "@/lib/readwind/types";
 import { Icon } from "./Icon";
 import { Headphones } from "lucide-react";
 
@@ -51,7 +51,6 @@ function toolbarSnapshot() {
 /** Keep reading controls in consistent groups; secondary commands stay in More. */
 export function ReaderHeader(props: Props) {
   const { book, settings } = props;
-  const paper = themes[settings.paper];
   const toolbar = useSyncExternalStore(subscribeToToolbar, toolbarSnapshot, () => "wide" as const);
   const showHiddenTools = toolbar !== "wide";
   const compact = toolbar === "compact" || toolbar === "compact-with-contents";
@@ -194,14 +193,6 @@ export function ReaderHeader(props: Props) {
         <ActionMenu
           label="More reading options"
           triggerClassName="reader-tool reader-more-trigger"
-          contentStyle={{
-            "--modal-bg": paper.page,
-            "--ui-ink": paper.ink,
-            "--muted": paper.muted,
-            "--line": paper.edge,
-            "--line-strong": paper.edge,
-            "--hover-strong": paper.chip,
-          } as CSSProperties}
         >
           {toolbar === "compact" && (
             <DropdownMenu.Item className="action-menu-item" onSelect={props.onContents}>

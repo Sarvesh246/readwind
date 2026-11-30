@@ -1,18 +1,16 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Icon } from "./Icon";
 
 export function ActionMenu({
   label,
   triggerClassName,
-  contentStyle,
   children,
 }: {
   label: string;
   triggerClassName: string;
-  contentStyle?: CSSProperties;
   children: ReactNode;
 }) {
   return (
@@ -23,7 +21,6 @@ export function ActionMenu({
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           className="action-menu"
-          style={contentStyle}
           align="end"
           sideOffset={8}
           collisionPadding={12}

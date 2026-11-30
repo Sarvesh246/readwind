@@ -364,9 +364,9 @@ export function Library({
           <motion.section
             className="continue-card"
             aria-label={started ? "Continue reading" : "Start reading"}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 130, damping: 19 }}
+            transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
           >
             <button
               className="cover-button"
@@ -395,10 +395,10 @@ export function Library({
                 <div className="continue-progress">
                   <div className="progress-track">
                     <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${reading!.pct * 100}%` }}
-                      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-                      style={{ transition: "none" }}
+                      initial={false}
+                      animate={{ scaleX: reading!.pct }}
+                      transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
+                      style={{ transformOrigin: "left" }}
                     />
                   </div>
                   <div>
@@ -411,7 +411,7 @@ export function Library({
               )}
               <div className="continue-actions">
                 <button
-                  className="button ink"
+                  className="button primary"
                   onClick={() => navigate(`/book/${current.id}`)}
                 >
                   {started ? "Resume" : "Start reading"}

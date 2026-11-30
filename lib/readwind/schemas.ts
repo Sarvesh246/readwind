@@ -231,7 +231,7 @@ export const settings = z.object({
     seconds:z.number().min(0).max(86400),
     listenSeconds:z.number().min(0).max(86400).optional(),
   })).refine(value=>Object.keys(value).length<=20000).optional(),
-  paper: z.enum(["Paper", "Sepia", "Dusk", "Night"]),
+  paper: z.enum(["Auto", "Paper", "Sepia", "Dusk", "Night"]),
   font: z.enum(["Literata", "Source Serif", "Atkinson"]),
   size: z.number().min(14).max(28),
   spacing: z.enum(["Snug", "Normal", "Airy"]),
