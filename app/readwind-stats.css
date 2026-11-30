@@ -73,5 +73,13 @@
 .stats-modal .modal-content > p { font-size: 12px; line-height: 1.4; }
 }
 .stats-daystart { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: 8px 12px; margin-top: 16px; font-size: 14px; }
-.stats-daystart select { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+.stats-daystart select { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
 .stats-daystart small { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 374px) {
+  .stats-modal .modal-content { padding: 16px; }
+  .stats-streak, .stats-today { padding: 10px; }
+  .stats-streak { gap: 8px; }
+  .stats-streak .flame { width: 26px; flex: none; }
+  .stats-streak strong { font-size: 30px; }
+}

@@ -19,7 +19,10 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]) {
  await page.getByRole('button',{name:'Read Walden',exact:true}).first().waitFor();
  await page.evaluate(async({classic,mode})=>{
  const db=await new Promise((res,rej)=>{const r=indexedDB.open('folio-preview');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
- await new Promise((res,rej)=>{const tx=db.transaction(['books','preferences'],'readwrite');
+ await new Promise((res,rej)=>{const tx=db.transaction(['books','shelf','preferences'],'readwrite');
+ const shelf=tx.objectStore('shelf');
+ const entry=shelf.get(classic.id);
+ entry.onsuccess=()=>shelf.put({...entry.result,id:'mobile-ui-qa'});
  tx.objectStore('books').put({...classic,id:'mobile-ui-qa',readingMode:'reflow',sourcePdfBlobId:'qa-pdf'});
  tx.objectStore('preferences').put({id:'reader',value:{paper:'Dusk',font:'Literata',size:18,spacing:'Normal',turn:mode,wideLayout:'spread',warmLight:false,restNudge:false,focusParagraph:false,colorNames:{yellow:'Ideas',green:'Agree',blue:'Quotes',pink:'Question'}}});tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});db.close();
  },{classic,mode});

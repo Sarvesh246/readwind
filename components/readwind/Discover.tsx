@@ -322,7 +322,7 @@ export function Discover({
                   input.current?.focus();
                 }}
               >
-                ×
+                <Icon name="close" size={17} />
               </button>
             )}
           </div>

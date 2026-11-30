@@ -182,3 +182,14 @@
 @media (max-width: 369px) {
   .voice-row-piper[data-downloaded="true"] .voice-row-main { flex-wrap: wrap; }
 }
+
+@media (max-width: 639px) {
+  .settings-modal .modal-header {
+    padding-inline: max(var(--settings-inset), env(safe-area-inset-left)) max(var(--settings-inset), env(safe-area-inset-right));
+    border-radius: 20px 20px 0 0;
+  }
+  .settings-body {
+    padding-inline: max(var(--settings-inset), env(safe-area-inset-left)) max(var(--settings-inset), env(safe-area-inset-right));
+  }
+  .paper-swatch { min-height: 52px; }
+}

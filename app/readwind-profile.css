@@ -189,3 +189,11 @@
 }
 
 .backup-restore:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+@media (max-width: 639px) {
+  .profile-avatar { border-radius: 15px; }
+  .profile-link-icon { border-radius: 10px; }
+  .profile-link:active { background: var(--hover-strong); }
+  .appearance-option[aria-pressed="true"] { color: var(--accent); }
+  .row-list .button.small, .list-tools .button { min-height: 44px; }
+}

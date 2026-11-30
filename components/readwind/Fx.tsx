@@ -26,7 +26,7 @@ export function Interactions() {
 
     const rest = (el: HTMLElement) =>
       el.matches(LIFT) && fine && el.matches(":hover")
-        ? { scale: 1.03, y: -3 }
+        ? { scale: 1.015, y: -2 }
         : { scale: 1, y: 0 };
 
     const ripple = (el: HTMLElement, e: PointerEvent) => {
@@ -44,14 +44,14 @@ export function Interactions() {
       el.appendChild(drop);
       animate(
         drop,
-        { scale: [0.1, 1], opacity: [0.28, 0] },
+        { scale: [0.1, 1], opacity: [0.16, 0] },
         { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
       ).then(() => drop.remove());
     };
 
     const down = (e: PointerEvent) => {
       const pressed = closest(e.target, PRESS);
-      if (enabled(pressed)) animate(pressed, { scale: 0.95, y: 0 }, snappy);
+      if (enabled(pressed)) animate(pressed, { scale: 0.975, y: 0 }, snappy);
       const dropEl = closest(e.target, RIPPLE);
       if (enabled(dropEl)) ripple(dropEl, e);
     };
@@ -63,7 +63,7 @@ export function Interactions() {
       if (e.pointerType !== "mouse") return;
       const el = closest(e.target, LIFT);
       if (!enabled(el) || el.contains(e.relatedTarget as Node | null)) return;
-      animate(el, { scale: 1.03, y: -3 }, bouncy);
+      animate(el, { scale: 1.015, y: -2 }, bouncy);
     };
     const out = (e: PointerEvent) => {
       const el = closest(e.target, PRESS);

@@ -1,26 +1,29 @@
 "use client";
 
 import { DropdownMenu } from "radix-ui";
-import { Ellipsis } from "lucide-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Icon } from "./Icon";
 
 export function ActionMenu({
   label,
   triggerClassName,
+  contentStyle,
   children,
 }: {
   label: string;
   triggerClassName: string;
+  contentStyle?: CSSProperties;
   children: ReactNode;
 }) {
   return (
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger className={triggerClassName} aria-label={label} title={label}>
-        <Ellipsis size={19} aria-hidden="true" />
+        <Icon name="more" size={19} />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           className="action-menu"
+          style={contentStyle}
           align="end"
           sideOffset={8}
           collisionPadding={12}

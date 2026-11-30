@@ -196,6 +196,7 @@
   }
 .notebook-columns > aside {
     max-width: none;
+    min-width: 0;
     flex-basis: 100%;
     gap: 16px;
   }
@@ -266,14 +267,16 @@
     gap: 12px;
   }
 .notebook-filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 0 -20px;
-    padding: 0 20px;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--surface);
   }
 .notebook-filters > button {
-    flex: none;
+    border-radius: 11px;
     white-space: nowrap;
   }
 .notebook-columns .color-filter {
@@ -297,3 +300,11 @@
 }
 .notebook-search { max-width: none; width: 100%; flex: none; margin-bottom: 16px; }
 .notebook-search svg { flex: none; color: var(--muted); }
+
+@media (max-width: 639px) {
+  .notebook-filters > button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+  .notebook-search { border-radius: 12px; min-height: 48px; border-color: var(--field-border); }
+  .notebook-search:focus-within { border-color: var(--accent); }
+  .notebook-chapter article { padding-block: 16px; }
+  .empty-notebook { padding-block: 32px; }
+}

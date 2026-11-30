@@ -109,9 +109,10 @@ export function SelectionToolbar({
         </button>
         <button
           aria-label="More selection actions"
+          aria-expanded={more}
           onClick={() => setMore((v) => !v)}
         >
-          ···
+          <Icon name="more" size={18} />
         </button>
         <button
           aria-label="Dismiss selection"

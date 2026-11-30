@@ -12,6 +12,9 @@ export function Icon({
     back: <path d="M15 5l-7 7 7 7" />,
     next: <path d="m9 5 7 7-7 7" />,
     plus: <path d="M12 5v14M5 12h14" />,
+    more: (
+      <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="2.6" />
+    ),
     close: <path d="m6 6 12 12M18 6 6 18" />,
     search: (
       <>

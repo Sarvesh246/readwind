@@ -24,3 +24,33 @@
 @media(prefers-reduced-motion:reduce){
 .discover-screen *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.discover-search > div { border-radius: 12px; }
+.discover-search > div:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.discover-search > div > svg { flex: none; color: var(--muted); }
+.discover-search button {
+  display: grid;
+  place-items: center;
+  margin-inline-end: -8px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.discover-search button:active { background: var(--hover); }
+.discover-search input:focus-visible { outline: none; }
+.discover-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+@media (max-width: 639px) {
+  .discover-tabs { gap: 6px; border: 0; padding: 3px; border-radius: 14px; background: var(--chip); }
+  .discover-tabs > * {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 4px;
+    border-radius: 11px;
+    color: var(--muted);
+  }
+  .discover-tabs span { border: 0; background: var(--surface-2); color: var(--accent); box-shadow: var(--control-shadow); }
+  .discover-search label { letter-spacing: -.02em; }
+  .catalog-row { gap: 12px; }
+  .catalog-action .button { border-radius: 11px; }
+}

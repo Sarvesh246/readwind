@@ -1,8 +1,8 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import { DropdownMenu } from "radix-ui";
 import { ActionMenu } from "./ActionMenu";
-import type { Book, Settings } from "@/lib/readwind/types";
+import { themes, type Book, type Settings } from "@/lib/readwind/types";
 import { Icon } from "./Icon";
 import { Headphones } from "lucide-react";
 
@@ -30,9 +30,10 @@ type Props = {
 
 // Mirror the toolbar breakpoints so its hidden commands remain reachable in More.
 const narrowToolbar = "(max-width: 899px)";
+const compactPortrait = "(max-width: 400px)";
 const compactLandscape = "(orientation: landscape) and (max-height: 550px)";
 const landscapeWithoutContents = `${compactLandscape} and (width > 600px)`;
-const toolbarQueries = [narrowToolbar, compactLandscape, landscapeWithoutContents];
+const toolbarQueries = [narrowToolbar, compactPortrait, compactLandscape, landscapeWithoutContents];
 
 function subscribeToToolbar(callback: () => void) {
   const queries = toolbarQueries.map(query => window.matchMedia(query));
@@ -43,15 +44,18 @@ function subscribeToToolbar(callback: () => void) {
 function toolbarSnapshot() {
   if (window.matchMedia(landscapeWithoutContents).matches) return "compact";
   if (window.matchMedia(compactLandscape).matches) return "compact-with-contents";
+  if (window.matchMedia(compactPortrait).matches) return "phone";
   return window.matchMedia(narrowToolbar).matches ? "narrow" : "wide";
 }
 
 /** Keep reading controls in consistent groups; secondary commands stay in More. */
 export function ReaderHeader(props: Props) {
   const { book, settings } = props;
+  const paper = themes[settings.paper];
   const toolbar = useSyncExternalStore(subscribeToToolbar, toolbarSnapshot, () => "wide" as const);
   const showHiddenTools = toolbar !== "wide";
-  const showNotebook = toolbar === "compact" || toolbar === "compact-with-contents";
+  const compact = toolbar === "compact" || toolbar === "compact-with-contents";
+  const showNotebook = compact || toolbar === "phone";
   return (
     <header
       className={`reader-header polished-reader-header ${props.hidden ? "chrome-hidden" : ""}`}
@@ -163,7 +167,7 @@ export function ReaderHeader(props: Props) {
           </button>
         )}
         <button
-          className="reader-tool"
+          className="reader-tool reader-notebook-tool"
           aria-label="Notebook"
           title="Your notes and highlights"
           onClick={props.onNotebook}
@@ -187,7 +191,18 @@ export function ReaderHeader(props: Props) {
         >
           <Icon name="full" size={18} />
         </button>
-        <ActionMenu label="More reading options" triggerClassName="reader-tool reader-more-trigger">
+        <ActionMenu
+          label="More reading options"
+          triggerClassName="reader-tool reader-more-trigger"
+          contentStyle={{
+            "--modal-bg": paper.page,
+            "--ui-ink": paper.ink,
+            "--muted": paper.muted,
+            "--line": paper.edge,
+            "--line-strong": paper.edge,
+            "--hover-strong": paper.chip,
+          } as CSSProperties}
+        >
           {toolbar === "compact" && (
             <DropdownMenu.Item className="action-menu-item" onSelect={props.onContents}>
               <Icon name="contents" size={17} />
@@ -198,6 +213,12 @@ export function ReaderHeader(props: Props) {
             <DropdownMenu.Item className="action-menu-item" onSelect={props.onSearch}>
               <Icon name="search" size={17} />
               Search in book
+            </DropdownMenu.Item>
+          )}
+          {compact && props.onListen && (
+            <DropdownMenu.Item className="action-menu-item" onSelect={props.onListen}>
+              <Headphones size={17} strokeWidth={1.8} aria-hidden="true" />
+              {props.listening ? "Pause reading aloud" : "Listen to this book"}
             </DropdownMenu.Item>
           )}
           {showNotebook && (

@@ -278,39 +278,6 @@ export function Library({
         >
           <ReadwindLockup height={26} />
         </a>
-        <nav aria-label="Main">
-          <button
-            className={view === "library" ? "active" : ""}
-            onClick={() => navigate("/")}
-          >
-            Library
-          </button>
-          <button
-            className={view === "collections" ? "active" : ""}
-            onClick={() => navigate("/collections")}
-          >
-            Collections
-          </button>
-          <button onClick={() => navigate("/notebook")}>Notebook</button>
-        </nav>
-        <label className="library-search">
-          <Icon name="search" size={18} />
-          <span className="sr-only">Search your library</span>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search books and notes"
-          />
-        </label>
-        <button
-          className="button primary library-import"
-          aria-label="Add book"
-          onClick={() => navigate(catalogEnabled?"/discover":"/import")}
-        >
-          <Icon name="plus" size={18} />
-          <span className="import-label">Add book</span>
-        </button>
         <div className="library-utility">
           <span className="header-goal"><GoalChip library={l} onClick={onStats} /></span>
           <StreakChip streak={streak} onClick={() => setCalendar(true)} />
@@ -325,6 +292,41 @@ export function Library({
             {l.guest ? "Sign in" : <Icon name="user" size={18} />}
           </button>
         </div>
+        <nav aria-label="Main">
+          <button
+            className={view === "library" ? "active" : ""}
+            aria-current={view === "library" ? "page" : undefined}
+            onClick={() => navigate("/")}
+          >
+            Library
+          </button>
+          <button
+            className={view === "collections" ? "active" : ""}
+            aria-current={view === "collections" ? "page" : undefined}
+            onClick={() => navigate("/collections")}
+          >
+            Collections
+          </button>
+          <button onClick={() => navigate("/notebook")}>Notebook</button>
+        </nav>
+        <label className="library-search">
+          <Icon name="search" size={18} />
+          <span className="sr-only">Search your library</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search"
+          />
+        </label>
+        <button
+          className="button primary library-import"
+          aria-label="Add book"
+          onClick={() => navigate(catalogEnabled?"/discover":"/import")}
+        >
+          <Icon name="plus" size={18} />
+          <span className="import-label">Add book</span>
+        </button>
       </header>
       {calendar && (
         <StreakCalendar
