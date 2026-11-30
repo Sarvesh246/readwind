@@ -44,6 +44,8 @@ for(const [name,viewport]of [['wide',{width:2532,height:1200}],['desktop',{width
   assert.deepEqual(clippedFilters, [], name + ' ' + theme + ' collection filters fit the viewport');
   await page.getByRole('button',{name:'Finished',exact:true}).click();
   await expect(page.getByRole('button',{name:'Finished',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByText('No books in this collection yet.',{exact:true})).toBeVisible();
+  await expect(page.locator('.drop-tile')).toHaveCount(0);
   await page.getByRole('button',{name:'Library',exact:true}).click();
   await page.getByRole('heading',{name:'Your shelf',exact:true}).waitFor();
   await expect(trigger).toBeVisible();

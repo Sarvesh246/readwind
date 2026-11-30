@@ -495,7 +495,7 @@ export function Library({
           {!!selected.length&&<div className="bulk-bar" role="group" aria-label="Organize selected books"><span className="bulk-count">{selected.length} selected</span><button className="button" onClick={()=>void organizeSelected({readingStatus:'finished'})}>Mark finished</button><button className="button" onClick={()=>void organizeSelected({readingStatus:'to-read'})}>Mark to read</button><button className="button" onClick={()=>void askText({title:'Set collections',message:'Applies to the '+selected.length+' selected books.',field:{name:'tags',label:'Collections, separated by commas',placeholder:'Favourites, Classics'},confirmLabel:'Apply'}).then(value=>{if(value!==null)void organizeSelected({tags:[...new Set(value.split(',').map(t=>t.trim()).filter(Boolean))].slice(0,30)});})}>Set collections</button><button className="button ghost" onClick={()=>setSelected([])}>Clear selection</button></div>}
           {batchError&&<p role="alert">{batchError}</p>}
           <div className={selected.length ? "shelf-grid selecting" : "shelf-grid"}>
-            {l.imports.map((job) => (
+            {activeCollection === "All books" && l.imports.map((job) => (
               <ImportingBook key={job.id} job={job} thisDevice={job.deviceId === deviceId()} onDismiss={() => void l.clearImport(job.id)} />
             ))}
             <AnimatePresence initial={false} mode="popLayout">
@@ -606,18 +606,23 @@ export function Library({
               );
             })}
             </AnimatePresence>
-            <button className="drop-tile" onClick={() => navigate(catalogEnabled?"/discover":"/import")}>
-              <Icon name="upload" size={28} />
-              <span>
-                <strong>
-                  <span className="drop-fine">Drop a PDF or EPUB</span>
-                  <span className="drop-coarse">Add a book</span>
-                </strong>
-                <br />
-                It becomes a real book — chapters, type, the lot.
-              </span>
-            </button>
+            {activeCollection === "All books" && (
+              <button className="drop-tile" onClick={() => navigate(catalogEnabled?"/discover":"/import")}>
+                <Icon name="upload" size={28} />
+                <span>
+                  <strong>
+                    <span className="drop-fine">Drop a PDF or EPUB</span>
+                    <span className="drop-coarse">Add a book</span>
+                  </strong>
+                  <br />
+                  It becomes a real book — chapters, type, the lot.
+                </span>
+              </button>
+            )}
           </div>
+          {l.ready && l.books.length > 0 && !books.length && !search && activeCollection !== "All books" && (
+            <p className="muted" role="status">No books in this collection yet.</p>
+          )}
           {search && !books.length && (
             <p>{search.trim().length >= MIN_TEXT_SEARCH && !inText ? `Searching inside your books for “${search}”…` : `No books or notes match “${search}”.`}</p>
           )}
